@@ -375,7 +375,10 @@ test('a colour field asks the css parser, not the shape of the string', async ()
     await tick();
   };
 
-  for (const bad of ['rgb(nope)', 'notacolor', 'rgb(1, 2, 3']) {
+  // `rgb(1, 2` has too few channels. Not `rgb(1, 2, 3` with no closing paren:
+  // css closes an open function at the end of input, so Chrome's CSS.supports
+  // accepts it as rgb(1, 2, 3), and jsdom 31 now agrees (jsdom 30 did not)
+  for (const bad of ['rgb(nope)', 'notacolor', 'rgb(1, 2']) {
     await submit(bad);
     expect(errorText(), bad + ' is not a colour').toContain('not a colour');
   }
