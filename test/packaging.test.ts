@@ -93,10 +93,13 @@ test('the standalone demo boots offline and runs a print job', async () => {
   const win = d.window as unknown as Window & { Printcraft?: typeof Printcraft };
 
   // the demo script defers its work to DOMContentLoaded, so nothing is rendered
-  // at the moment the JSDOM constructor returns
+  // at the moment the JSDOM constructor returns. wait for `load`, not for
+  // readyState to leave 'loading': jsdom 31 returns already 'interactive' and
+  // fires DOMContentLoaded on a later task, so 'interactive' no longer means the
+  // handlers have run. `load` always follows them.
   await new Promise<void>((resolve) => {
-    if (doc.readyState !== 'loading') resolve();
-    else doc.addEventListener('DOMContentLoaded', () => resolve(), { once: true });
+    if (doc.readyState === 'complete') resolve();
+    else d.window.addEventListener('load', () => resolve(), { once: true });
   });
 
   expect(win.Printcraft, 'the inlined library defined the global').toBeTruthy();
