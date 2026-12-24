@@ -384,7 +384,8 @@ test('end-to-end job in iframe resolves promise and fires callbacks in order', a
     if (f && f.contentWindow && (!f.contentWindow.print || !f.contentWindow.print._stub)) {
       const stub = () => {
         events.push('print');
-        setTimeout(() => f.contentWindow.dispatchEvent(new d.window.Event('afterprint')), 10);
+        // The job may have finished and removed the iframe by the time this fires.
+        setTimeout(() => f.contentWindow?.dispatchEvent(new d.window.Event('afterprint')), 10);
       };
       stub._stub = true;
       f.contentWindow.print = stub;
