@@ -8,4 +8,4 @@ contact_links:
     about: Options, events, recipes, and the architecture notes.
   - name: Report a security vulnerability
     url: https://github.com/simtabi/printcraft-js/blob/main/SECURITY.md
-    about: Please disclose privately to opensource@simtabi.com, not in an issue.
+    about: Please disclose privately to security@simtabi.com, not in an issue.

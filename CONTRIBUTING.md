@@ -115,4 +115,4 @@ That is expected and covered by the e2e suite instead; please do not chase it.
 ## Security
 
 Please do not open a public issue for a security problem. See
-[SECURITY.md](SECURITY.md). Disclosures go to `opensource@simtabi.com`.
+[SECURITY.md](SECURITY.md). Disclosures go to `security@simtabi.com`.

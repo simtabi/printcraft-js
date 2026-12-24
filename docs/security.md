@@ -88,7 +88,7 @@ An invalid selector in `redactSelectorList` throws rather than being skipped. Si
 
 ## Reporting
 
-Send anything you find to **opensource@simtabi.com** rather than opening an issue. See [SECURITY.md](../SECURITY.md) for the disclosure process.
+Send anything you find to **security@simtabi.com** rather than opening an issue. See [SECURITY.md](../SECURITY.md) for the disclosure process.
 
 Useful in a report: the markup that carries it, which route it reaches (print, screenshot, clipboard, email, backend), and what an attacker gets. A page that can print its own content in a surprising way is a bug; a page that can read another origin's is a serious one.
 
