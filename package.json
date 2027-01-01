@@ -153,5 +153,10 @@
   "dependencies": {
     "@melloware/coloris": "^0.26.0",
     "perfect-freehand": "^1.2.3"
+  },
+  "overrides": {
+    "vite": {
+      "sass": "$sass"
+    }
   }
 }
